@@ -23,5 +23,5 @@ fun getGitCommitCount(): Int {
 fun getGitDescribe(): String {
     return providers.exec {
         commandLine("git", "describe", "--tags", "--always", "--abbrev=0")
-    }.standardOutput.asText.get().trim()
+    }.standardOutput.asText.get().trim().ifEmpty { "v1.21.3" } // Giá trị mặc định nếu không có tag
 }
